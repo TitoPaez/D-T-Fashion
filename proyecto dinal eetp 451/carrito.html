@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Carrito – D&T Fashion</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f9f9f9;
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .carrito-item {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: 1px solid #ddd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carrito-item button {
+      background-color: #c0392b;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+
+    .btn-finalizar {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 20px;
+      background-color: black;
+      color: white;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tu Carrito</h1>
+  <div id="carritoLista"></div>
+  <div class="total">Total: $<span id="carritoTotal">0</span></div>
+  <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+
+  <script>
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    const carritoLista = document.getElementById("carritoLista");
+    const carritoTotal = document.getElementById("carritoTotal");
+
+    function renderCarrito() {
+      carritoLista.innerHTML = "";
+      let total = 0;
+      carrito.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "carrito-item";
+        div.innerHTML = `
+          <span>${item.nombre} - $${item.precio.toLocaleString()}</span>
+          <button onclick="eliminar(${index})">Eliminar</button>
+        `;
+        carritoLista.appendChild(div);
+        total += item.precio;
+      });
+      carritoTotal.textContent = total.toLocaleString();
+    }
+
+    function eliminar(index) {
+      carrito.splice(index, 1);
+      localStorage.setItem("carrito", JSON.stringify(carrito));
+      renderCarrito();
+    }
+
+    function finalizarCompra() {
+      alert("¡Gracias por tu compra!");
+      carrito = [];
+      localStorage.removeItem("carrito");
+      renderCarrito();
+    }
+
+    renderCarrito();
+  </script>
+</body>
+</html>

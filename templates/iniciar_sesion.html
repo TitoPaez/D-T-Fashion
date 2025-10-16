@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar Sesión - D&T Fashion</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #c9c9c9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 20px; }
+    input, select, button {
+      margin: 10px 0; padding: 12px;
+      border: 1px solid #ccc; border-radius: 5px;
+      width: 100%;
+    }
+    button {
+      background: #111; color: white; cursor: pointer;
+    }
+    button:hover { background: #333; }
+    .link { margin-top: 10px; }
+    .hidden { display: none; }
+    .msg { color: green; }
+    .error { color: red; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    {% if msg %}
+      <p class="msg">{{ msg }}</p>
+    {% endif %}
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Formulario de Login -->
+    <form id="formLogin" action="{{ url_for('iniciar_sesion') }}" method="POST">
+      <h2>Iniciar Sesión</h2>
+      <input type="email" name="email" id="loginEmail" placeholder="Correo electrónico" required />
+      <input type="password" name="password" id="loginPassword" placeholder="Contraseña" required />
+      <button type="submit">Entrar</button>
+      <div class="link">¿No tienes cuenta? <a id="mostrarRegistro" href="#">Crear cuenta</a></div>
+    </form>
+
+    <!-- Formulario de Registro -->
+    <form id="formRegister" class="hidden">
+      <h2>Crear Cuenta</h2>
+      <input type="text" name="nombre" placeholder="Nombre completo" required />
+      <input type="text" name="apellido" placeholder="Apellido" required />
+      <input type="email" name="email" placeholder="Correo electrónico" required />
+      <input type="password" name="password" placeholder="Contraseña" required />
+      <input type="date" name="nacimiento" required />
+      <select name="genero" required>
+        <option value="" disabled selected>Seleccione su género</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <input type="tel" name="telefono" placeholder="Número de teléfono" required />
+      <button type="submit">Registrarse</button>
+      <div class="link">¿Ya tienes cuenta? <a id="mostrarLogin" href="#">Inicia sesión</a></div>
+    </form>
+  </div>
+
+  <script>
+    const formLogin = document.getElementById("formLogin");
+    const formRegister = document.getElementById("formRegister");
+
+    document.getElementById("mostrarRegistro").addEventListener("click", (e) => {
+      e.preventDefault();
+      formLogin.classList.add("hidden");
+      formRegister.classList.remove("hidden");
+    });
+
+    document.getElementById("mostrarLogin").addEventListener("click", (e) => {
+      e.preventDefault();
+      formRegister.classList.add("hidden");
+      formLogin.classList.remove("hidden");
+    });
+
+    // Registro sin recarga usando fetch :)
+    formRegister.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nuevoUsuario = {
+        nombre: formRegister.querySelector("[name='nombre']").value,
+        apellido: formRegister.querySelector("[name='apellido']").value,
+        email: formRegister.querySelector("[name='email']").value,
+        password: formRegister.querySelector("[name='password']").value,
+        nacimiento: formRegister.querySelector("[name='nacimiento']").value,
+        genero: formRegister.querySelector("[name='genero']").value,
+        telefono: formRegister.querySelector("[name='telefono']").value
+      };
+
+      try {
+        const res = await fetch("/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(nuevoUsuario)
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          alert(data.msg);
+          formLogin.querySelector("[name='email']").value = data.email;
+          formRegister.classList.add("hidden");
+          formLogin.classList.remove("hidden");
+        } else {
+          alert(data.error);
+        }
+      } catch (error) {
+        alert("Error en el registro");
+      }
+    });
+  </script>
+</body>
+</html>

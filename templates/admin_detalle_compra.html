@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Detalle de compra</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:system-ui,sans-serif;background:linear-gradient(180deg,#0d0f15,#131a2a);color:#e9ecf3;}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(0,0,0,.3);border-bottom:1px solid #222a3f;}
+    .logo{font-size:1.4rem;font-weight:bold;color:#fff;}
+    .menu{list-style:none;display:flex;gap:16px;}
+    .menu a{text-decoration:none;color:#e9ecf3;padding:8px 12px;border-radius:8px;transition:.2s;}
+    .menu a:hover{background:#1e2435;}
+    .dropdown-content{display:none;position:absolute;top:100%;left:0;background:#111626;border:1px solid #222a3f;border-radius:8px;min-width:180px;}
+    .dropdown:hover .dropdown-content{display:block;}
+    .contenido{max-width:1100px;margin:20px auto;padding:20px;}
+    table{width:100%;border-collapse:collapse;margin-top:12px;background:linear-gradient(180deg,#141b2a,#0e1320);border:1px solid #222a3f;border-radius:12px;overflow:hidden;}
+    th,td{padding:12px;border-bottom:1px solid #1f2740;text-align:center;}
+    th{background:#0e1320;}
+    tr:hover{background:#1a1f30;}
+    img{width:60px;height:60px;object-fit:cover;border-radius:8px;}
+    a.btn{padding:6px 10px;border-radius:6px;background:#007bff;color:#fff;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">D&T Fashion</div>
+    <ul class="menu">
+      <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+      <li><a href="{{ url_for('ver_carrito') }}">🛒 Mis pedidos ({{ cantidad_carrito }})</a></li>
+      <li class="dropdown">
+        <a href="#">Menú ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="{{ url_for('ajuste_cuenta') }}">Ajuste de cuenta</a></li>
+          <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="contenido">
+    <h1>Detalle de compra #{{ compra[0] }}</h1>
+    <p><strong>Cliente:</strong> {{ compra[1] }} | <strong>Email:</strong> {{ compra[2] }} | 
+       <strong>Fecha:</strong> {{ compra[3] }} | <strong>Productos:</strong> {{ total_productos }} | 
+       <strong>Total:</strong> ${{ '%.2f'|format(compra[4]) }}</p>
+
+    <a href="{{ url_for('exportar_compra_pdf', compra_id=compra[0]) }}" class="btn">📄 Exportar PDF</a>
+    <a href="{{ url_for('admin_compras') }}" class="btn">⬅ Volver</a>
+
+    <table>
+      <tr><th>Imagen</th><th>Producto</th><th>Cantidad</th><th>Precio unitario</th><th>Subtotal</th></tr>
+      {% for d in detalle %}
+        {% set nombre, cantidad, precio, imagen = d %}
+        <tr>
+          <td>{% if imagen %}<img src="{{ imagen }}">{% else %}—{% endif %}</td>
+          <td>{{ nombre }}</td>
+          <td>{{ cantidad }}</td>
+          <td>${{ '%.2f'|format(precio) }}</td>
+          <td>${{ '%.2f'|format(cantidad * precio) }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </main>
+</body>
+</html>

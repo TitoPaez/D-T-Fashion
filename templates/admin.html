@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin - Mensajes</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f9f9f9; }
+    h1 { text-align: center; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    th { background: #111; color: white; }
+    tr:nth-child(even) { background: #eee; }
+    .empty { text-align: center; font-style: italic; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Mensajes Recibidos</h1>
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="background:#d4edda; color:#155724; padding:10px; border-radius:5px; margin-bottom:15px;">
+      {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+  <p style="text-align:center; font-size:18px; color:#333;">
+    📩 Has recibido <strong>{{ total }}</strong> mensajes en total.
+  </p>
+
+  {% if mensajes %}
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Motivo</th>
+      <th>Mensaje</th>
+    </tr>
+    {% for m in mensajes %}
+    <tr>
+      <td>{{ m[0] }}</td>
+      <td>{{ m[1] }}</td>
+      <td>{{ m[2] }}</td>
+      <td>{{ m[3] }}</td>
+      <td>{{ m[4] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">No hay mensajes aún.</p>
+  {% endif %}
+
+  <p><a href="/logout">Cerrar sesión</a></p>
+</body>
+</html>

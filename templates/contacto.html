@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto | D&T Fashion</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Times New Roman", serif;
+        background-color: #fdfdfd;
+        color: #111;
+      }
+
+      header {
+        background: #fff;
+        border-bottom: 1px solid #ddd;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      header h1 {
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 2px;
+      }
+
+      nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: #111;
+        font-weight: 500;
+      }
+
+      nav a:hover {
+        color: #a67c52;
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      h2 {
+        font-size: 26px;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .contact-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+      }
+
+      .contact-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease;
+      }
+
+      .contact-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .contact-card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+
+      .contact-card p {
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      form {
+        margin-top: 40px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+      }
+
+      form label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+      }
+
+      form input,
+      form textarea,
+      form select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      form button {
+        margin-top: 20px;
+        padding: 14px;
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+      }
+
+      form button:hover {
+        background: #333;
+      }
+
+      footer {
+        margin-top: 50px;
+        background: #111;
+        color: #fff;
+        padding: 30px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      /* Animación de cuando cruza el mouse por los bloques */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease, transform 0.8s ease;
+      }
+      .fade-in.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>D&T Fashion</h1>
+   {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div id="flash-message" style="
+      background:#d4edda;
+      color:#155724;
+      padding:10px;
+      border-radius:5px;
+      margin-bottom:15px;
+    ">
+       {{ messages[0] }}
+    </div>
+  {% endif %}
+{% endwith %}
+
+      <nav>
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('hombre') }}">Hombre</a>
+        <a href="{{ url_for('mujer') }}">Mujer</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>Contáctanos</h2>
+      <div class="contact-container fade-in">
+        <div class="contact-card">
+          <h3>Atención Telefónica</h3>
+          <p>
+            Teléfono: +54 9 3482-683738 - +54 9 3482-626775<br />Horario: Lunes
+            a Sábado, 8:00 a 20:00
+          </p>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p>
+            Puedes escribirnos a: <br /><strong
+              >ale453v@gmail.com segoviadana05@gmail.com</strong
+            >
+          </p>
+        </div>
+        <div class="contact-card">
+          <h3>Chat en Vivo</h3>
+          <p>
+            Conversa con un asesor en tiempo real.<br /><em
+              >Disponible de 8:00 a 20:00</em
+            >
+          </p>
+        </div>
+        <div class="contact-card">
+          <h3>Tiendas</h3>
+          <p>
+            Encuentra tu boutique D&T Fashion más cercana.<br /><a
+              href="#"
+              style="color: #a67c52"
+              >Ver localizador</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <h2>Escribenos</h2>
+  <form action="/enviar" method="POST">
+    <label>Nombre:</label>
+    <input type="text" name="name" required><br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" required><br><br>
+
+    <label>Motivo:</label>
+    <select name="reason" required>
+      <option value="">Selecciona...</option>
+      <option value="pedido">Pedido</option>
+      <option value="producto">Producto</option>
+      <option value="tienda">Tienda</option>
+      <option value="otros">Otros</option>
+    </select><br><br>
+
+    <label>Mensaje:</label><br>
+    <textarea name="message" rows="6" required></textarea><br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+    </main>
+
+    <footer>
+      © 2025 D&T Fashion. Todos los derechos reservados. | Política de Privacidad |
+      Términos de uso
+    </footer>
+
+    <script>
+      //  la animacion al cargar 
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".fade-in").forEach((el) => {
+          setTimeout(() => el.classList.add("show"), 200);
+        });
+      });
+
+      // para validar formmulario 
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const message = document.getElementById("message").value.trim();
+
+          if (name.length < 3) {
+            alert("El nombre debe tener al menos 3 caracteres.");
+            return;
+          }
+          if (!email.includes("@")) {
+            alert("Ingrese un correo válido.");
+            return;
+          }
+          if (message.length < 10) {
+            alert("El mensaje debe tener al menos 10 caracteres.");
+            return;
+          }
+          alert("¡Gracias! Tu mensaje ha sido enviado.");
+          this.reset();
+        });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const msg = document.getElementById("flash-message");
+    if (msg) {
+      console.log("✅ Mensaje encontrado, temporizador iniciado");
+      setTimeout(() => {
+        console.log("⏰ Ocultando mensaje");
+        msg.style.transition = "opacity 0.5s, transform 0.5s";
+        msg.style.opacity = "0";
+        msg.style.transform = "translateY(-20px)";
+        
+        setTimeout(() => {
+          if (msg && msg.parentNode) {
+            console.log("🗑️ Mensaje eliminado");
+            msg.parentNode.removeChild(msg);
+          }
+        }, 600);
+      }, 2000);
+    } else {
+      console.log("❌ No se encontró flash-message");
+    }
+  });
+</script>
+
+    </script>
+  </body>
+</html>

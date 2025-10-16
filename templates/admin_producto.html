@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Gestión de productos</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:system-ui,sans-serif;background:linear-gradient(180deg,#0d0f15,#131a2a);color:#e9ecf3;}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(0,0,0,.3);border-bottom:1px solid #222a3f;}
+    .logo{font-size:1.4rem;font-weight:bold;color:#fff;}
+    .menu{list-style:none;display:flex;gap:16px;}
+    .menu a{text-decoration:none;color:#e9ecf3;padding:8px 12px;border-radius:8px;transition:.2s;}
+    .menu a:hover{background:#1e2435;}
+    .dropdown-content{display:none;position:absolute;top:100%;left:0;background:#111626;border:1px solid #222a3f;border-radius:8px;min-width:180px;}
+    .dropdown:hover .dropdown-content{display:block;}
+    .contenido{max-width:1100px;margin:20px auto;padding:20px;}
+    table{width:100%;border-collapse:collapse;margin-top:12px;background:linear-gradient(180deg,#141b2a,#0e1320);border:1px solid #222a3f;border-radius:12px;overflow:hidden;}
+    th,td{padding:12px;border-bottom:1px solid #1f2740;text-align:center;}
+    th{background:#0e1320;}
+    tr:hover{background:#1a1f30;}
+    img{width:60px;height:60px;object-fit:cover;border-radius:8px;}
+    a.btn, button.btn{padding:6px 12px;border-radius:6px;background:#007bff;color:#fff;text-decoration:none;border:none;cursor:pointer;}
+    a.btn:hover, button.btn:hover{opacity:.85;}
+    a.btn.red{background:#d9534f;}
+    a.btn.green{background:#28a745;}
+    form{margin-top:20px;display:flex;flex-direction:column;gap:10px;background:#111626;padding:16px;border-radius:10px;}
+    form input,form textarea{padding:8px;border-radius:6px;border:1px solid #28324a;background:#0e1320;color:#e9ecf3;}
+    form button{align-self:flex-start;}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">D&T Fashion — Admin</div>
+    <ul class="menu">
+      <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+      <li><a href="{{ url_for('admin_compras') }}">📦 Compras</a></li>
+      <li><a href="{{ url_for('admin_productos') }}">🛍 Productos</a></li>
+      <li class="dropdown">
+        <a href="#">Menú ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="{{ url_for('ajuste_cuenta') }}">Ajuste de cuenta</a></li>
+          <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="contenido">
+    <h1>Gestión de productos</h1>
+
+    <!-- Listado de productos -->
+    <table>
+      <tr>
+        <th>ID</th><th>Imagen</th><th>Nombre</th><th>Precio</th><th>Categoría</th><th>Acciones</th>
+      </tr>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p[0] }}</td>
+        <td>{% if p[4] %}<img src="{{ p[4] }}">{% else %}—{% endif %}</td>
+        <td>{{ p[1] }}</td>
+        <td>${{ '%.2f'|format(p[2]) }}</td>
+        <td>{{ p[3] }}</td>
+        <td>
+          <a href="{{ url_for('editar_producto', producto_id=p[0]) }}" class="btn green">✏️ Editar</a>
+          <a href="{{ url_for('eliminar_producto', producto_id=p[0]) }}" class="btn red" onclick="return confirm('¿Seguro que quieres eliminar este producto?')">🗑 Eliminar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <!-- Formulario para agregar producto -->
+    <h2>Agregar nuevo producto</h2>
+    <form method="post" action="{{ url_for('agregar_producto') }}">
+      <input type="text" name="nombre" placeholder="Nombre del producto" required>
+      <input type="number" step="0.01" name="precio" placeholder="Precio" required>
+      <input type="text" name="categoria" placeholder="Categoría" required>
+      <textarea name="descripcion" placeholder="Descripción"></textarea>
+      <input type="text" name="imagen" placeholder="URL de la imagen">
+      <button type="submit" class="btn">➕ Agregar producto</button>
+    </form>
+  </main>
+</body>
+</html>

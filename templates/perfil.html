@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Perfil - D&T Fashion</title>
+</head>
+<body>
+  <h1>Mi Perfil</h1>
+  <div id="perfil"></div>
+  <button id="logoutBtn">Cerrar Sesión</button>
+
+  <script>
+    async function cargarPerfil() {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("No has iniciado sesión");
+        window.location.href = "iniciar sesion.html";
+        return;
+      }
+
+      const response = await fetch("http://127.0.0.1:5000/perfil", {
+        method: "GET",
+        headers: { "Authorization": token },
+      });
+
+      const data = await response.json();
+      if (data.error) {
+        alert(data.error);
+        window.location.href = "iniciar sesion.html";
+      } else {
+        document.getElementById("perfil").innerHTML = `
+          <p><b>Nombre:</b> ${data.nombre} ${data.apellido}</p>
+          <p><b>Email:</b> ${data.email}</p>
+          <p><b>Teléfono:</b> ${data.telefono}</p>
+          <p><b>Género:</b> ${data.genero}</p>
+          <p><b>Fecha de nacimiento:</b> ${data.nacimiento}</p>
+        `;
+      }
+    }
+
+    // Evento para cerrar sesión
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("token"); // eliminar token
+      alert("Sesión cerrada correctamente");
+      window.location.href = "iniciar sesion.html"; // redirigir al login
+    });
+
+    cargarPerfil();
+  </script>
+</body>
+</html>

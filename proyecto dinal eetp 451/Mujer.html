@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo Masculino D&T Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Cormorant Garamond', serif; color: #111; background: #fff; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background-color: #111;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+    header .left, .center, .right {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 200px;
+    }
+    header .left {
+      justify-content: flex-start;
+    }
+    header .center {
+      justify-content: center;
+    }
+    header .right {
+      justify-content: flex-end;
+      gap: 20px;
+      padding-right: 60px; /* Corre a la izquierda para dejar espacio al ícono */
+    }
+    .search-bar input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-btn {
+      background-color: #333;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      color: black;
+      min-width: 220px;
+      border-radius: 4px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      z-index: 999;
+      left: auto;
+      right: 0;
+      font-weight: 1000;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 10px 15px;
+      text-decoration: none;
+      color: black;
+    }
+    .dropdown-content a:hover {
+      background-color: #eee;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 0;
+      filter: brightness(0.5);
+    }
+    .hero-texto {
+      position: relative;
+      z-index: 1;
+      color: rgb(218, 186, 99);
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+      padding: 0 20px;
+    }
+    .hero-texto h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: rgb(218, 186, 99);
+    }
+    .hero-texto p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .titulo-flotante {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: rgb(218, 186, 99);
+      padding-left: 80px;
+    }
+
+    .carrito-icono {
+      position: fixed;
+      top: 13px;
+      right: 20px;
+      background-color: rgb(255, 255, 255);
+      color: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .catalogo {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .catalogo h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .filtro-talles {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    .filtro-talles select {
+      padding: 10px;
+      font-size: 1rem;
+    }
+
+    .grid-productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .producto {
+      overflow: hidden;
+      transition: transform 0.3s;
+      border: 1px solid #eee;
+    }
+    .producto:hover {
+      transform: scale(1.03);
+    }
+    .producto img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .info {
+      padding: 15px;
+      text-align: center;
+    }
+    .info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+    .info span {
+      font-size: 1rem;
+      color: #555;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .info button {
+      padding: 8px 15px;
+      font-size: 0.9rem;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .hero-texto h1 { font-size: 2rem; }
+      .hero-texto p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="left">
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar...">
+      </div>
+    </div>
+
+    <div class="center">
+      <div class="titulo-flotante">D&T Fashion</div>
+    </div>
+
+    <div class="right">
+      <div class="dropdown">
+        <button class="dropdown-btn">Perfil</button>
+        <div class="dropdown-content">
+          <a href="iniciar sesion.html" target="_self">Iniciar sesión</a>
+          <a href="#">Mis Pedidos</a>
+          <a href="#">Ajustes de la cuenta</a>
+          <a href="#">Mi Libreta de Direcciones</a>
+          <a href="#">Tarjeta de crédito</a>
+          <a href="#">Guardados</a>
+          <a href="#">Mis Citas</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropdown-btn">Menú</button>
+        <div class="dropdown-content">
+          <a href="#">Novedades</a>
+          <a href="#">Bolsos</a>
+          <a href="#">Mujer</a>
+          <a href="#">Hombre</a>
+          <a href="#">Niños</a>
+          <a href="#">Viaje</a>
+          <a href="#">Joyería & Relojes</a>
+          <a href="#">Fragancias y Maquillaje</a>
+          <a href="#">Décor & Lifestyle</a>
+          <a href="#">Regalos</a>
+          <a href="#">Servicios D&T Fashion</a>
+          <a href="#">El mundo de D&T Fashion</a>
+          <a href="#">Localizador de tiendas</a>
+          <a href="#">Iniciar sesión</a>
+          <a href="#">Mis Pedidos</a>
+          <a href="#">Póngase en contacto con nosotros</a>
+          <a href="#">+54 3482683738</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <a class="carrito-icono" href="carrito.html">🛒</a>
+
+  <section class="hero">
+    <img class="hero-bg" src="mujer categ.avif" alt="Fondo hombre" />
+    <div class="hero-texto">
+      <h1>Summer Collection<br>Para Mujer</h1>
+      <p>Descubrí la nueva colección de invierno: abrigos elegantes, texturas envolventes y estilo sofisticado para los días más fríos.</p>
+    </div>
+  </section>
+
+  <section class="catalogo">
+    <h2>Novedades Femeninas</h2>
+
+
+    <div class="filtro-talles">
+      <label for="filtroTalle">Filtrar por talle:</label>
+      <select id="filtroTalle">
+        <option value="todos">Todos</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+    </div>
+
+    <div class="grid-productos" id="listaProductos">
+      <div class="producto" data-talle="M">
+        <img src="prod1.webp" alt="Camisa invierno estampada">
+        <div class="info">
+          <h3>Camisa de Invierno</h3>
+          <span>$49.990</span>
+          <button onclick="agregarAlCarrito('Camisa de Invierno', 49990)">Agregar al carrito</button>
+        </div>
+      </div>
+      <div class="producto" data-talle="L">
+        <img src="pantalon.jpg" alt="Pantalón térmico">
+        <div class="info">
+          <h3>Pantalón Térmico</h3>
+          <span>$59.990</span>
+          <button onclick="agregarAlCarrito('Pantalón Térmico', 59990)">Agregar al carrito</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const filtroTalle = document.getElementById('filtroTalle');
+    const productos = document.querySelectorAll('.producto');
+
+    let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+    filtroTalle.addEventListener('change', () => {
+      const talleSeleccionado = filtroTalle.value;
+      productos.forEach(prod => {
+        if (talleSeleccionado === 'todos' || prod.dataset.talle === talleSeleccionado) {
+          prod.style.display = 'block';
+        } else {
+          prod.style.display = 'none';
+        }
+      });
+    });
+
+    function agregarAlCarrito(nombre, precio) {
+      carrito.push({ nombre, precio });
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      alert(`${nombre} fue agregado al carrito.`);
+    }
+  </script>
+
+</body>
+</html>
+

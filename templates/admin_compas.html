@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin — Compras</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:system-ui,sans-serif;background:linear-gradient(180deg,#0d0f15,#131a2a);color:#e9ecf3;}
+    .navbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(0,0,0,.3);border-bottom:1px solid #222a3f;}
+    .logo{font-size:1.4rem;font-weight:bold;color:#fff;}
+    .menu{list-style:none;display:flex;gap:16px;}
+    .menu a{text-decoration:none;color:#e9ecf3;padding:8px 12px;border-radius:8px;transition:.2s;}
+    .menu a:hover{background:#1e2435;}
+    .dropdown-content{display:none;position:absolute;top:100%;left:0;background:#111626;border:1px solid #222a3f;border-radius:8px;min-width:180px;}
+    .dropdown:hover .dropdown-content{display:block;}
+    .contenido{max-width:1100px;margin:20px auto;padding:20px;}
+    table{width:100%;border-collapse:collapse;margin-top:12px;background:linear-gradient(180deg,#141b2a,#0e1320);border:1px solid #222a3f;border-radius:12px;overflow:hidden;}
+    th,td{padding:12px;border-bottom:1px solid #1f2740;text-align:center;}
+    th{background:#0e1320;}
+    tr:hover{background:#1a1f30;}
+    form input,form button{padding:6px 10px;margin:4px;border-radius:6px;border:1px solid #28324a;background:#0e1320;color:#e9ecf3;}
+    form button{background:#4656ff;border:none;cursor:pointer;}
+    form button:hover{opacity:.8;}
+    a.btn{padding:6px 10px;border-radius:6px;background:#007bff;color:#fff;text-decoration:none;}
+    a.btn.green{background:green;}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">D&T Fashion</div>
+    <ul class="menu">
+      <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+      <li><a href="{{ url_for('ver_carrito') }}">🛒 Mis pedidos ({{ cantidad_carrito }})</a></li>
+      <li class="dropdown">
+        <a href="#">Menú ▾</a>
+        <ul class="dropdown-content">
+          <li><a href="{{ url_for('ajuste_cuenta') }}">Ajuste de cuenta</a></li>
+          <li><a href="{{ url_for('logout') }}">Cerrar sesión</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="contenido">
+    <h1>Historial de compras</h1>
+    <form method="get" action="{{ url_for('admin_compras') }}">
+      <input type="text" name="usuario" placeholder="Nombre / Email" value="{{ usuario or '' }}">
+      <input type="date" name="fecha" value="{{ fecha or '' }}">
+      <button type="submit">🔎 Filtrar</button>
+      <a href="{{ url_for('admin_compras') }}" class="btn">❌ Limpiar</a>
+      <a href="{{ url_for('exportar_informe_compras', fecha_inicio=request.args.get('fecha_inicio',''), fecha_fin=request.args.get('fecha_fin','')) }}" class="btn">📄 PDF</a>
+      <a href="{{ url_for('exportar_informe_compras_excel', fecha_inicio=request.args.get('fecha_inicio',''), fecha_fin=request.args.get('fecha_fin','')) }}" class="btn green">📊 Excel</a>
+    </form>
+
+    <table>
+      <tr><th>ID</th><th>Cliente</th><th>Email</th><th>Fecha</th><th>Productos</th><th>Total</th><th>Acción</th></tr>
+      {% if compras %}
+        {% for c in compras %}
+          <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>{{ c[5] }}</td>
+            <td>${{ '%.2f'|format(c[4]) }}</td>
+            <td><a href="{{ url_for('admin_detalle_compra', compra_id=c[0]) }}">👀 Ver detalle</a></td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr><td colspan="7">No hay compras para mostrar.</td></tr>
+      {% endif %}
+    </table>
+  </main>
+</body>
+</html>
