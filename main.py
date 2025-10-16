@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, session, send_file
+from flask import Flask, render_template, request, redirect, url_for, session, send_file, jsonify
 import sqlite3
 import os
 import io
@@ -13,6 +13,34 @@ app.secret_key = "supersecreto"
 
 DB_PATH = "tienda.db"
 ADMIN_EMAIL = "admin@admin.com"
+
+# ==============================
+#   INIT DB (usuarios)
+# ==============================
+
+def init_db() -> None:
+    """Create minimal schema if it doesn't exist."""
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS usuario (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT NOT NULL,
+            apellido TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE,
+            "contraseña" TEXT NOT NULL,
+            nacimiento TEXT,
+            genero TEXT,
+            telefono TEXT
+        )
+        """
+    )
+    conn.commit()
+    conn.close()
+
+# Ensure DB exists on startup/import
+init_db()
 
 # ==============================
 #   RUTAS GENERALES
@@ -42,6 +70,41 @@ def iniciar_sesion():
             return render_template("iniciar_sesion.html", error="❌ Credenciales incorrectas")
 
     return render_template("iniciar_sesion.html")
+
+
+@app.route("/register", methods=["POST"])
+def register():
+    """Registro vía JSON para el formulario AJAX de iniciar_sesion.html."""
+    data = request.get_json(silent=True) or {}
+
+    nombre = data.get("nombre", "").strip()
+    apellido = data.get("apellido", "").strip()
+    email = data.get("email", "").strip().lower()
+    password = data.get("password", "")
+    nacimiento = data.get("nacimiento")
+    genero = data.get("genero")
+    telefono = data.get("telefono")
+
+    if not nombre or not apellido or not email or not password:
+        return jsonify(error="Faltan datos obligatorios"), 400
+
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    # Verificar si ya existe el email
+    cursor.execute("SELECT id FROM usuario WHERE email=?", (email,))
+    if cursor.fetchone():
+        conn.close()
+        return jsonify(error="El email ya está registrado"), 409
+
+    cursor.execute(
+        'INSERT INTO usuario (nombre, apellido, email, "contraseña", nacimiento, genero, telefono) VALUES (?, ?, ?, ?, ?, ?, ?)',
+        (nombre, apellido, email, password, nacimiento, genero, telefono),
+    )
+    conn.commit()
+    conn.close()
+
+    return jsonify(msg="Registro exitoso. Ahora puedes iniciar sesión.", email=email), 201
 
 @app.route("/inicio")
 def inicio():
@@ -76,6 +139,33 @@ def ver_carrito():
     conn.close()
 
     return render_template("carrito.html", productos=productos, cantidad_carrito=len(productos))
+
+
+# ==============================
+#   PÁGINAS BÁSICAS
+# ==============================
+
+@app.route("/hombre")
+def hombre():
+    return render_template("Hombre.html")
+
+
+@app.route("/mujer")
+def mujer():
+    return render_template("Mujer.html")
+
+
+@app.route("/contacto")
+def contacto():
+    return render_template("contacto.html")
+
+
+@app.route("/ajustes")
+def ajustes():
+    if "usuario" not in session:
+        return redirect(url_for("iniciar_sesion"))
+    # Nota: el archivo tiene espacio en el nombre
+    return render_template("ajuste de cuenta.html")
 
 
 # ==============================
